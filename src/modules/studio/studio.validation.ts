@@ -14,11 +14,7 @@ const studioFields = z.object({
     description: z.string().trim().min(20, "Overview must be at least 20 characters"),
 });
 
-export const createStudioSchema = studioFields.extend({
-    ownerEmail: z.string().email(),
-    ownerName: z.string().trim().min(1),
-    ownerPhoto: z.string().url().optional(),
-});
+export const createStudioSchema = studioFields;
 
 export const updateStudioSchema = studioFields.partial();
 

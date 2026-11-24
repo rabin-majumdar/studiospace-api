@@ -4,10 +4,9 @@ import { ApiError } from "../../utils/ApiError";
 import * as studioService from "./studio.service";
 import { createStudioSchema, listQuerySchema, updateStudioSchema } from "./studio.validation";
 
-const requireOwnerEmail = (req: Request): string => {
-    const email = req.query.ownerEmail;
-    if (typeof email !== "string" || !email) throw new ApiError(400, "ownerEmail is required");
-    return email;
+const currentUser = (req: Request) => {
+    if (!req.user) throw new ApiError(401, "Unauthorized: please log in");
+    return req.user;
 };
 
 export const getStudios = asyncHandler(async (req: Request, res: Response) => {
@@ -17,7 +16,7 @@ export const getStudios = asyncHandler(async (req: Request, res: Response) => {
 });
 
 export const getMyStudios = asyncHandler(async (req: Request, res: Response) => {
-    const data = await studioService.listStudiosByOwner(requireOwnerEmail(req));
+    const data = await studioService.listStudiosByOwner(currentUser(req).email);
     res.json({ success: true, data });
 });
 
@@ -27,8 +26,14 @@ export const getStudio = asyncHandler(async (req: Request, res: Response) => {
 });
 
 export const createStudio = asyncHandler(async (req: Request, res: Response) => {
+    const user = currentUser(req);
     const input = createStudioSchema.parse(req.body);
-    const data = await studioService.createStudio(input);
+    const data = await studioService.createStudio({
+        ...input,
+        ownerEmail: user.email,
+        ownerName: user.name,
+        ...(user.photo ? { ownerPhoto: user.photo } : {}),
+    });
     res.status(201).json({ success: true, message: "Studio created successfully", data });
 });
 
@@ -36,13 +41,13 @@ export const updateStudio = asyncHandler(async (req: Request, res: Response) => 
     const changes = updateStudioSchema.parse(req.body);
     const data = await studioService.updateStudio(
         String(req.params.id),
-        requireOwnerEmail(req),
+        currentUser(req).email,
         changes
     );
     res.json({ success: true, message: "Studio updated successfully", data });
 });
 
 export const deleteStudio = asyncHandler(async (req: Request, res: Response) => {
-    await studioService.deleteStudio(String(req.params.id), requireOwnerEmail(req));
+    await studioService.deleteStudio(String(req.params.id), currentUser(req).email);
     res.json({ success: true, message: "Studio deleted successfully" });
 });
