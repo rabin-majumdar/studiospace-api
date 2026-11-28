@@ -10,6 +10,13 @@ export const STUDIO_CATEGORIES = [
 
 export type StudioCategory = (typeof STUDIO_CATEGORIES)[number];
 
+export interface StudioReview {
+    reviewerName: string;
+    rating: number;
+    comment: string;
+    createdAt: Date;
+}
+
 export interface Studio {
     _id?: ObjectId;
     title: string;
@@ -27,6 +34,7 @@ export interface Studio {
     ownerPhoto?: string;
     rating: number;
     reviewCount: number;
+    reviews?: StudioReview[];
     createdAt: Date;
     updatedAt: Date;
 }
