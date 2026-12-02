@@ -2,8 +2,12 @@
 
 REST API for **StudioSpace**, a peer-to-peer marketplace for booking creative studios. Built with Express, TypeScript and MongoDB, with JWT cookie authentication and double-booking prevention.
 
-**Live API:** https://your-service.onrender.com
-**Client repository:** https://github.com/your-username/your-client-repo
+## Live Links
+
+- Live Website:
+- Live API:
+- Client Repository: https://github.com/rabin-majumdar/studiospace-web
+- Server Repository: https://github.com/rabin-majumdar/studiospace-api
 
 ## Highlights
 
