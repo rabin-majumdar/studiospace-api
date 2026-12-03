@@ -4,8 +4,8 @@ REST API for **StudioSpace**, a peer-to-peer marketplace for booking creative st
 
 ## Live Links
 
-- Live Website:
-- Live API:
+- Live Website:https://studiospace-web.vercel.app
+- Live API:https://studiospace-api-ten.vercel.app
 - Client Repository: https://github.com/rabin-majumdar/studiospace-web
 - Server Repository: https://github.com/rabin-majumdar/studiospace-api
 
